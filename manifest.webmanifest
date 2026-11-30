@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Color Me Pretty \u2661 \u2014 Personal Color Studio",
+  "short_name": "Color Me Pretty",
+  "description": "A little color insight, a lot of confidence. Your personal color studio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff9f3",
+  "theme_color": "#f7dce4",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

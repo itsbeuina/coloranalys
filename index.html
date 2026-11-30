@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7dce4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Color Me Pretty">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Color Me Pretty ♡ — Personal Color Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Offline support could not be enabled:", error));
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-one">✿</div><div class="ambient ambient-two">✧</div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Color Me Pretty home"><span class="brand-mark">♡</span><span>color me <b>pretty</b></span></a>
+    <nav><a href="#how">How it works</a><a href="#studio">Color studio</a><a href="#results">My report</a></nav>
+    <button class="nav-cta" id="navStart">Start analysis <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>✧</span> YOUR PERSONAL BEAUTY COLOR STUDIO <span>✧</span></div>
+        <h1>Discover the colors<br>that make <em>you glow.</em></h1>
+        <p class="hero-text">A little color insight, a lot of confidence. Find your most harmonious shades for makeup, hair, hijab and everyday outfits.</p>
+        <button class="primary-btn" id="heroStart">Start My Color Analysis <span>♡</span></button>
+        <div class="hero-note"><span>✿</span> Private by design — your photo stays on this device.</div>
+        <div class="hero-stats"><div><b>12</b><small>color seasons</small></div><i></i><div><b>01</b><small>personal palette</small></div><i></i><div><b>09</b><small>report pages</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-card"><div class="portrait-art"><span class="portrait-hair"></span><span class="portrait-face"></span><span class="portrait-neck"></span><span class="portrait-top"></span><span class="portrait-flower">✿</span></div><div class="hero-card-caption"><b>your colors, your story</b><small>made to celebrate you ♡</small></div></div>
+        <span class="float-tag tag-pink">soft & lovely</span><span class="float-tag tag-yellow">✧ glow guide</span><span class="float-heart">♡</span>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-heading"><span class="eyebrow">A GENTLE LITTLE JOURNEY</span><h2>How your color story unfolds</h2><p>Three simple steps to a more intentional, joyful wardrobe.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon blush-icon">☼</div><h3>Capture & explore</h3><p>Take a photo in natural light or upload one. Select a cheek area for a more meaningful pixel estimate.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon lilac-icon">✿</div><h3>Find your season</h3><p>Combine your estimated undertone with natural hair, eyes, lightness and contrast.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon mint-icon">♡</div><h3>Style your palette</h3><p>Explore your personalized colors and create a beautiful nine-page beauty report.</p></article>
+      </div>
+    </section>
+
+    <section class="studio-section" id="studio">
+      <div class="section-heading"><span class="eyebrow">THE COLOR CONSULTATION</span><h2>Your personal color analysis</h2><p>Follow each step. You can go back and adjust your answers at any time.</p></div>
+      <div class="studio-shell">
+        <aside class="step-sidebar">
+          <div class="sidebar-title">YOUR JOURNEY <span>♡</span></div>
+          <div class="progress-track"><div id="progressFill"></div></div>
+          <div class="step-list" id="stepList">
+            <div class="step-link active" data-step="0"><span>01</span> Skin & photo</div>
+            <div class="step-link" data-step="1"><span>02</span> Natural features</div>
+            <div class="step-link" data-step="2"><span>03</span> Your season</div>
+            <div class="step-link" data-step="3"><span>04</span> Beauty & style</div>
+            <div class="step-link" data-step="4"><span>05</span> Your report</div>
+          </div>
+          <div class="privacy-note">♡ <b>Your privacy matters</b><small>Photo analysis happens locally in your browser. Nothing is uploaded.</small></div>
+        </aside>
+        <div class="wizard-content">
+          <div class="wizard-step active" data-panel="0">
+            <div class="panel-heading"><span class="eyebrow">STEP 01 / SKIN ANALYSIS</span><h3>Let's meet your natural coloring.</h3><p>For the most useful estimate, face a window in indirect daylight with no filter or heavy makeup.</p></div>
+            <div class="photo-layout">
+              <div class="camera-box">
+                <div class="camera-stage" id="cameraStage">
+                  <div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-illustration">⌁</div><b>Your photo goes here</b><small>Use your camera or choose a photo</small></div>
+                  <video id="cameraVideo" autoplay playsinline hidden></video>
+                  <img id="photoPreview" alt="Your selected portrait" hidden>
+                  <canvas id="sampleCanvas" hidden></canvas>
+                  <div class="camera-badge">✦ PRIVATE & LOCAL</div>
+                </div>
+                <div class="camera-actions"><button class="soft-btn" id="cameraOn">☼ Open camera</button><button class="soft-btn" id="captureBtn" disabled>Capture photo</button><label class="upload-btn">↑ Upload photo<input type="file" id="photoUpload" accept="image/*"></label></div>
+                <button class="text-btn" id="retakeBtn" hidden>↻ Retake / choose another photo</button>
+              </div>
+              <div class="sample-instructions">
+                <div class="instruction-icon">✿</div><h4>Sample a cheek area</h4>
+                <p>After choosing a photo, click and drag a small box over an evenly lit cheek area. Avoid eyes, lips, hair, shadows and highlights.</p>
+                <div class="tip-box"><b>Why select the area?</b><small>Automatic face detection is not reliable in a plain browser. Your selected region is sampled from real image pixels, with extreme highlights and dark pixels filtered out.</small></div>
+                <div class="sample-status" id="sampleStatus">No photo selected yet.</div>
+                <button class="secondary-btn" id="analyzeSkinBtn" disabled>Analyze selected skin area ♡</button>
+              </div>
+            </div>
+            <div class="manual-adjust" id="manualAdjust" hidden>
+              <div><b>Your skin estimate</b><small>Lighting can shift the result. Use the controls to correct it.</small></div>
+              <div class="manual-controls"><label>Skin tone<select id="toneSelect"><option>Fair</option><option>Light</option><option>Light Medium</option><option>Medium</option><option>Tan</option><option>Deep</option></select></label><label>Undertone<select id="undertoneSelect"><option>Cool</option><option>Warm</option><option>Neutral</option><option>Olive</option></select></label></div>
+              <div class="skin-readout" id="skinReadout"></div>
+              <p class="disclaimer">This camera-based reading is an approximate color measurement, not a medical or scientifically definitive assessment. Check in indirect natural daylight, without makeup, and manually adjust if needed.</p>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-panel="1">
+            <div class="panel-heading"><span class="eyebrow">STEP 02 / NATURAL FEATURES</span><h3>Tell us about your natural coloring.</h3><p>Think of your natural hair and eye color, before dye or colored contacts.</p></div>
+            <div class="form-grid">
+              <label class="field-card">Natural hair color<select id="hairSelect"><option value="light">Blonde / light brown</option><option value="medium" selected>Medium brown</option><option value="dark">Dark brown</option><option value="black">Black</option><option value="red">Auburn / red</option><option value="grey">Silver / grey</option></select></label>
+              <label class="field-card">Natural eye color<select id="eyeSelect"><option value="light">Light blue / grey</option><option value="green">Green / hazel</option><option value="brown" selected>Medium brown</option><option value="dark">Dark brown</option></select></label>
+              <label class="field-card">Overall contrast<select id="contrastSelect"><option value="low">Low — features blend softly</option><option value="medium" selected>Medium — some definition</option><option value="high">High — strong light/dark difference</option></select></label>
+              <label class="field-card">How does your skin react to sun?<select id="sunSelect"><option value="burn">Usually burns / turns pink</option><option value="both" selected>Can burn, then tan</option><option value="tan">Tans easily</option></select></label>
+            </div>
+            <div class="question-note">A note on accuracy: sun response is only a supporting clue, not a reliable way to identify undertone. Your own observation and manual corrections matter.</div>
+          </div>
+
+          <div class="wizard-step" data-panel="2">
+            <div class="panel-heading"><span class="eyebrow">STEP 03 / SEASONAL COLOR</span><h3>Your color season, thoughtfully considered.</h3><p>We'll weigh temperature, lightness, clarity and contrast together — not undertone alone.</p></div>
+            <div class="season-intro" id="seasonPreview"><div class="season-orb">✿</div><div><span class="eyebrow">YOUR CURRENT MATCH</span><h3>Ready to discover?</h3><p>Complete your natural feature details, then calculate your season.</p></div></div>
+            <div class="season-actions"><button class="primary-btn" id="calculateBtn">Discover my color season ♡</button><span id="confidenceText">Your confidence estimate will appear here.</span></div>
+            <label class="season-override">Or choose a season manually<select id="seasonOverride"><option value="">Use calculated recommendation</option></select></label>
+            <div class="season-grid" id="allSeasons"></div>
+          </div>
+
+          <div class="wizard-step" data-panel="3">
+            <div class="panel-heading"><span class="eyebrow">STEP 04 / YOUR BEAUTY EDIT</span><h3>A palette that feels like you.</h3><p>Recommendations update with your season. Explore the tabs and build a color story.</p></div>
+            <div class="tabs" id="recommendationTabs"><button class="tab active" data-tab="makeup">Makeup</button><button class="tab" data-tab="hair">Hair</button><button class="tab" data-tab="hijab">Hijab</button><button class="tab" data-tab="wardrobe">Wardrobe</button></div>
+            <div id="recommendationContent" class="recommendation-content"></div>
+            <div class="outfit-builder">
+              <div><span class="eyebrow">A LITTLE STYLE PLAY</span><h3>Build my outfit</h3><p>Choose colors and preview a harmonious outfit palette.</p></div>
+              <div class="outfit-controls"><label>Top<select id="topColor"></select></label><label>Bottom<select id="bottomColor"></select></label><label>Accent<select id="accentColor"></select></label></div>
+              <div class="outfit-preview" id="outfitPreview"><span class="outfit-swatch top-swatch"></span><span class="outfit-swatch bottom-swatch"></span><span class="outfit-swatch accent-swatch"></span></div>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-panel="4">
+            <div class="panel-heading"><span class="eyebrow">STEP 05 / YOUR PERSONAL REPORT</span><h3>Your color story, all in one place.</h3><p>Review your personalized summary, then save your nine-page consultation report.</p></div>
+            <div id="summaryDashboard" class="summary-dashboard"></div>
+            <button class="primary-btn download-btn" id="downloadPdfBtn">↓ Download My Personal Color Report <span>♡</span></button>
+            <div class="pdf-status" id="pdfStatus" aria-live="polite"></div>
+            <button class="text-btn restart-btn" id="restartBtn">↻ Start a new analysis</button>
+          </div>
+
+          <div class="wizard-footer"><button class="back-btn" id="backBtn" disabled>← Back</button><div class="footer-step" id="footerStep">01 / 05</div><button class="next-btn" id="nextBtn">Continue →</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">♡</span><span>color me <b>pretty</b></span></a><span>Made with a little sparkle and a lot of love ✿</span><small>Personal color analysis is a styling guide, not an objective or clinical measurement.</small></footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

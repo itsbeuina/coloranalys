@@ -1,0 +1,53 @@
+{
+  "name": "color-me-pretty",
+  "version": "1.0.0",
+  "description": "Color Me Pretty - Personal Color Analysis Studio",
+  "main": "main.cjs",
+  "author": "Color Me Pretty",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:mac:universal": "electron-builder --mac dmg --universal"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.colormepretty.app",
+    "productName": "Color Me Pretty",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "script.js",
+      "sw.js",
+      "manifest.webmanifest",
+      "assets/**/*",
+      "icons/**/*",
+      "main.cjs",
+      "package.json"
+    ],
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.lifestyle",
+      "icon": "build/icon.icns",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Color Me Pretty uses your camera to help analyze your personal colors.",
+        "NSMicrophoneUsageDescription": "Color Me Pretty may request microphone access only if a feature requires it."
+      }
+    },
+    "dmg": {
+      "title": "Color Me Pretty ${version}",
+      "contents": [
+        { "x": 130, "y": 180, "type": "file" },
+        { "x": 410, "y": 180, "type": "link", "path": "/Applications" }
+      ]
+    }
+  }
+}
